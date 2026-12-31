@@ -13,33 +13,24 @@
  *     }
  * }
  */
-class Solution
- {
-    int maxdiameter =0;
+class Solution {
+    //height function mai hi modification krna h hamko
+    // height function har node ki left height dega + right height dega
+    //diameter = left + right ;
+    // we will use a global variable to do that 
+    int diameter = 0;
     public int diameterOfBinaryTree(TreeNode root) {
-        inorder(root);
-        return maxdiameter;
+        height(root);
+        return diameter;
     }
-    public void inorder(TreeNode root)
+    public int height(TreeNode root)
     {
         if(root==null)
-        return;
-                maxdiameter=Math.max(maxdiameter,diameter(root));
+        return 0 ;
 
-        inorder(root.left);
-        inorder(root.right);
-    }
-
-    public int diameter(TreeNode root)
-    {
-         int left = hieght(root.left);
-        int right = hieght(root.right);
-        return left+right ;
-    }
-    public int hieght(TreeNode root)
-    {
-        if(root==null)
-        return 0;
-        return 1+Math.max(hieght(root.left),hieght(root.right) );
+        int left = height(root.left);
+        int right = height(root.right);
+        diameter = Math.max(diameter,left+right);
+        return 1+Math.max(left,right);
     }
 }
